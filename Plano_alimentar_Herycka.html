@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu Dia Saudável</title>
+<meta name="claude:search" content="Aplicativo de acompanhamento de plano alimentar. Permite marcar refeições, ver a semana e o relatório de adesão e ajustar lembretes. Visual em tons de verde oliva, feito para celular.">
+<style>
+:root{--bg:#f3eee2;--card:#fffefa;--ink:#2b3123;--mut:#737a68;--sage:#9bb396;--olive:#5b6a35;--line:#e4dcc9;--ok:#56804f;--part:#a87b1e;--no:#b0523d;--on:#fff;--low:#f4ddd4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1f17;--card:#252b1f;--ink:#ece8da;--mut:#a2a995;--sage:#7f9a7a;--olive:#b2bf78;--line:#363d2c;--ok:#8dba86;--part:#dbb65c;--no:#e08b76;--on:#1b1f17;--low:#3c2a24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1f17;--card:#252b1f;--ink:#ece8da;--mut:#a2a995;--sage:#7f9a7a;--olive:#b2bf78;--line:#363d2c;--ok:#8dba86;--part:#dbb65c;--no:#e08b76;--on:#1b1f17;--low:#3c2a24;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
+main{max-width:480px;margin:auto;padding:18px 16px}
+h1,h2,.rg div{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+h1{font-size:28px;margin:0;line-height:1.15}h2{font-size:19px;margin:22px 0 8px}
+p{margin:6px 0}small,.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0}
+.hero{display:flex;gap:16px;align-items:center}
+.rg{position:relative;width:100px;height:100px;flex:none}.rg svg{width:100%;height:100%}.rg div{position:absolute;inset:0;display:grid;place-items:center;font-size:22px}
+.rg circle+circle{transition:stroke-dasharray .7s ease}
+.mh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tm{background:var(--olive);color:var(--bg);border-radius:10px;padding:2px 9px;font-weight:600;font-size:13px}
+.chip{margin-left:auto;font-style:normal;font-size:12px;padding:2px 10px;border-radius:99px;color:var(--on)}
+.chip.ok{background:var(--ok)}.chip.part{background:var(--part)}.chip.no{background:var(--no)}
+ul{list-style:none;padding:0;margin:10px 0}
+li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+li u{text-decoration:none;color:var(--mut);white-space:nowrap;text-align:right}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.bt,.rs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.bt button{flex:1;padding:11px 4px;border-radius:14px;border:1px solid var(--line);background:transparent;font-size:13px;transition:background .25s,transform .15s}
+.bt button:active{transform:scale(.96)}
+.bt .on{color:var(--on);border-color:transparent}.bt .on.ok{background:var(--ok)}.bt .on.part{background:var(--part)}.bt .on.no{background:var(--no)}
+.rs button{padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:none;font-size:12px}.rs .on{background:var(--olive);color:var(--bg)}
+input{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:12px;padding:9px;width:100%}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--olive)}input[type=time]{width:auto}
+.lk{background:none;border:0;color:var(--olive);font-size:13px;padding:12px 0 0;text-decoration:underline}
+.sb,.ob{font-size:13px;background:var(--bg);border-radius:12px;padding:9px 11px;margin:8px 0 0}
+.br{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 10px}
+.br i{display:block;height:100%;background:var(--olive);border-radius:9px;transition:width .6s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dy{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:7px 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px}
+.dy b{font-size:16px}.dy.on{border-color:var(--olive);box-shadow:0 0 0 2px var(--sage)}.dy.low{background:var(--low)}
+.dots{display:flex;gap:2px}.dots i{width:5px;height:5px;border-radius:50%;background:var(--line)}
+.dots .ok{background:var(--ok)}.dots .part{background:var(--part)}.dots .no{background:var(--no)}
+.ch{display:flex;gap:3px;height:130px;margin-top:8px}
+.cb{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.t{flex:1;display:flex;align-items:flex-end;width:100%}
+.t i{width:100%;background:var(--sage);border-radius:7px 7px 2px 2px;transition:height .6s}
+.cb b{font-size:10px;color:var(--mut);font-weight:500;height:14px}
+.tg{display:flex;gap:6px;margin:10px 0}.tg button{flex:1;padding:9px;border-radius:14px;border:1px solid var(--line);background:none}.tg .on{background:var(--olive);color:var(--bg)}
+.ar{background:none;border:1px solid var(--line);border-radius:12px;width:40px;height:36px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.big b{display:block;font:600 24px Georgia,serif}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;max-width:110px;background:none;border:0;padding:6px;font-size:11px;color:var(--mut)}
+nav button b{display:block;font-size:20px;font-weight:400}nav .on{color:var(--olive);font-weight:600}
+#ts{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));max-width:456px;margin:auto;background:var(--olive);color:var(--bg);padding:12px 14px;border-radius:16px;z-index:9;display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="ts" role="status"></div><main id="app"></main>
+<nav><button data-a="tab" data-t="hoje"><b>🏠</b>Hoje</button><button data-a="tab" data-t="sem"><b>📅</b>Semana</button><button data-a="tab" data-t="rel"><b>📊</b>Relatório</button><button data-a="tab" data-t="lem"><b>🔔</b>Lembretes</button></nav>
+<script>
+const START='2026-12-15',T={k:2240,p:141.8,l:70.9,c:261.5};
+const M=[
+{id:'cafe',t:'06:00',n:'Café da manhã',i:'☕',k:634,p:25.9,l:17.5,c:93.6,it:[['Pão de forma','2 fatias (50g)'],['Ovo de galinha','2 unidades (100g)'],['Leite UHT integral','200ml'],['Café coado (suave) com açúcar','100ml'],['Banana','1 unidade média (65g)']],sub:[['Pão de forma','Pão francês, 1 unidade (50g), ou goma de tapioca, 50g, ou cuscuz de milho cozido com sal, 110g']]},
+{id:'alm',t:'12:00',n:'Almoço',i:'🍽️',k:719,p:71.8,l:21.5,c:60,it:[['Arroz branco cozido','150g'],['Feijão carioca cozido','100g'],['Carne bovina (alcatra, contrafilé, coxão mole, filé mignon, lagarto, patinho) cozida, grelhada ou assada sem óleo (com sal)','185g'],['Abobrinha italiana cozida sem sal','150g'],['Azeite de oliva','5g']],obs:'Salada à vontade (alface, couve, pepino, tomate, brócolis etc.). Adicione o azeite à salada: ele é uma fonte de gordura boa.',sub:[['Abobrinha italiana','Chuchu cozido, 150g, ou beterraba cozida, 80g, ou batata-doce cozida, 40g']]},
+{id:'lan',t:'16:00',n:'Lanche',i:'🍌',k:375,p:13.8,l:14.9,c:48.6,it:[['Leite integral','200ml'],['Banana','100g'],['Aveia','15g'],['Amendoim','15g']],sub:[],rec:'<p><b>Opção 2</b><br>Goma de tapioca, 50g<br>Ovos, 2<br>Muçarela, 20g<br>Banana, 80g</p><p><b>Opção 3</b><br>Pão integral, 2 fatias<br>Frango desfiado, 40g<br>Requeijão, 20g<br>Banana, 100g</p>'},
+{id:'jan',t:'20:00',n:'Jantar',i:'🌙',k:512,p:30.3,l:16.9,c:59.3,it:[['Arroz cozido','120g'],['Frango desfiado','50g'],['Batata-doce cozida','100g'],['Ovo de galinha cozido','1 unidade média (50g)'],['Queijo muçarela','25g'],['Azeite de oliva','5g']],sub:[],rec:'<p><b>Opção 2: macarrão com frango e queijo</b><br>Macarrão cozido, 130g<br>Frango desfiado, 50g<br>Queijo muçarela, 30g<br>Milho-verde cozido, 40g<br>Salada à vontade</p><p><b>Opção 3: omelete com batata</b><br>Ovos, 100g (2 unidades)<br>Batata inglesa cozida, 150g<br>Arroz cozido, 80g<br>Queijo muçarela, 20g<br>Salada à vontade</p>'}];
+const SL={ok:'Consegui seguir',part:'Parcialmente',no:'Não consegui'},RS=['Falta de tempo','Não tinha os alimentos','Fora de casa','Sem fome','Esqueci'];
+const WD=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+let S;try{S=JSON.parse(localStorage.getItem('mds-herycka'))}catch(e){}S=S&&S.log?S:{log:{},rem:{}};
+const save=()=>{try{localStorage.setItem('mds-herycka',JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()=>iso(new Date());
+const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)},mon=s=>addD(s,-((new Date(s+'T12:00').getDay()+6)%7));
+const fd=(s,o)=>new Date(s+'T12:00').toLocaleDateString('pt-BR',o),f1=n=>String(Math.round(n*10)/10).replace('.',',');
+const mins=t=>+t.slice(0,2)*60+ +t.slice(3),nowM=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const st=(d,id)=>(S.log[d]||{})[id],sum=(a,k)=>a.reduce((x,m)=>x+m[k],0);
+function stats(d){let pl=0,ok=0,pa=0,no=0;if(d>=START)M.forEach(m=>{const s=st(d,m.id);if(s||d<today()||(d==today()&&mins(m.t)<=nowM()))pl++;if(s)s.s=='ok'?ok++:s.s=='part'?pa++:no++});return{pl,ok,pa,no,pct:pl?Math.round(ok/pl*100):null}}
+const ring=p=>`<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--olive)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${p} 100" transform="rotate(-90 18 18)"/></svg>`;
+const bars=a=>`<div class="ch">${a.map(([l,p])=>`<div class="cb"><div class="t"><i style="height:${p==null?2:Math.max(p,4)}%;opacity:${p==null?.35:1}"></i></div><b>${l}</b></div>`).join('')}</div>`;
+let tab='hoje',sel=today(),wk=0,rng='w',open={};
+function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',5000)}
+
+function card(m,d,edit){const l=st(d,m.id);
+return `<div class="card"><div class="mh"><span class="tm">${m.t}</span><b>${m.i} ${m.n}</b>${l?`<em class="chip ${l.s}">${SL[l.s]}</em>`:''}</div>
+<ul>${m.it.map(([a,b])=>`<li><span>${a}</span><u>${b}</u></li>`).join('')}</ul>${m.obs?`<p class="ob">${m.obs}</p>`:''}
+<div class="bt">${['ok','part','no'].map(k=>`<button class="${l&&l.s==k?'on '+k:''}" data-a="set" data-m="${m.id}" data-s="${k}" aria-pressed="${!!(l&&l.s==k)}">${SL[k]}</button>`).join('')}</div>
+${l&&l.s!='ok'?`<div class="rs">${RS.map(r=>`<button class="${l.r==r?'on':''}" data-a="rs" data-m="${m.id}" data-r="${r}">${r}</button>`).join('')}<input data-a="rin" data-m="${m.id}" placeholder="Outro motivo (opcional)" value="${esc(l.r&&!RS.includes(l.r)?l.r:'')}"></div>`:''}
+${m.sub.length||m.rec?`<button class="lk" data-a="sub" data-m="${m.id}">${open[m.id]?'Ocultar substituições':'Ver substituições e outras opções'}</button>`:''}
+${open[m.id]?`<div class="sb">${m.sub.map(([a,b])=>`<p><b>${a}</b> pode ser trocado por:<br>${b}</p>`).join('')}${m.rec||''}</div>`:''}</div>`}
+
+function vHoje(){const d=today(),h=new Date().getHours(),g=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+const ok=M.filter(m=>(st(d,m.id)||{}).s=='ok'),reg=M.filter(m=>st(d,m.id)).length,nx=M.find(m=>!st(d,m.id)&&mins(m.t)>=nowM())||M.find(m=>!st(d,m.id));
+const w=mon(d),ws=[0,1,2,3,4,5,6].map(i=>stats(addD(w,i))),pl=sum(ws,'pl'),wo=sum(ws,'ok'),wp=pl?Math.round(wo/pl*100):0;
+const G=[['Calorias','k',' kcal'],['Proteínas','p',' g'],['Lipídeos','l',' g'],['Carboidratos','c',' g']];
+return `<p class="mut" style="margin:0">${fd(d,{weekday:'long',day:'numeric',month:'long'})}</p><h1>${g}, Herycka</h1>
+<div class="card hero"><div class="rg">${ring(ok.length/M.length*100)}<div>${ok.length}/${M.length}</div></div><div><b>Progresso do dia</b><p>${ok.length} refeições seguidas, ${reg} registradas de ${M.length}.</p><p class="mut">${nx?'Próxima: '+nx.n+' às '+nx.t:'Todas as refeições registradas hoje.'}</p></div></div>
+<h2>Linha do tempo</h2>${M.map(m=>card(m,d)).join('')}
+<h2>Metas do dia</h2><div class="card">${G.map(([n,k,u])=>{const v=sum(ok,k);return `<div class="row"><span>${n}</span><small>${f1(v)} de ${f1(T[k])}${u}</small></div><div class="br"><i style="width:${Math.min(100,v/T[k]*100)}%"></i></div>`}).join('')}
+<small>Meta prescrita pela nutricionista. O registrado soma o plano das refeições marcadas como “Consegui seguir” e não mede o consumo real.</small><p class="mut" style="margin-top:10px">Água: a meta da nutricionista é de 2 litros e 200 ml por dia.</p></div>
+<h2>Consistência da semana</h2><div class="card"><div class="row"><b>${wp}%</b><small>${wo} de ${pl} refeições seguidas</small></div><div class="br"><i style="width:${wp}%"></i></div></div>
+<p class="mut" style="font-size:12px;margin-top:20px">Plano de Ana Beatriz Nunes dos Santos (nutricionista), prescrito em 15/12/2026. O app apenas acompanha: não altera alimentos, quantidades, substituições nem metas.</p>`}
+
+function vSem(){const t=today(),m0=addD(mon(t),wk*7),ds=[0,1,2,3,4,5,6].map(i=>addD(m0,i));if(!ds.includes(sel))sel=ds.includes(t)?t:ds[0];const ss=stats(sel);
+return `<h1>Semana</h1><div class="row" style="margin:12px 0"><button class="ar" data-a="wk" data-n="-1" aria-label="Semana anterior">‹</button><b>${fd(ds[0],{day:'numeric',month:'short'})} a ${fd(ds[6],{day:'numeric',month:'short'})}</b><button class="ar" data-a="wk" data-n="1" aria-label="Próxima semana">›</button></div>
+<div class="wk">${ds.map((d,i)=>{const s=stats(d);return `<button class="dy ${d==sel?'on':''} ${s.pl&&s.pct<50?'low':''}" data-a="day" data-d="${d}"><small>${WD[i]}</small><b>${+d.slice(8)}</b><div class="dots">${M.map(m=>`<i class="${(st(d,m.id)||{}).s||''}"></i>`).join('')}</div><small>${s.pct==null?'sem dados':s.pct+'%'}</small></button>`}).join('')}</div>
+<div class="card"><b>${fd(sel,{weekday:'long',day:'numeric',month:'long'})}</b>${ss.pl&&ss.pct<50?'<p style="color:var(--no)">Dia com baixa adesão.</p>':''}
+${sel<START?'<p class="mut">Antes do início do plano.</p>':sel>t?'<p class="mut">Dia futuro.</p>':M.map(m=>{const l=st(sel,m.id);return `<div class="row" style="padding:8px 0;border-bottom:1px dashed var(--line)"><span>${m.t} ${m.n}</span>${l?`<em class="chip ${l.s}" style="margin:0">${SL[l.s]}</em>`:'<small>Sem registro</small>'}</div>${l&&l.r?`<small>Motivo: ${esc(l.r)}</small>`:''}`}).join('')}</div>
+<p class="mut">Toque em um dia para ver o histórico. Dias abaixo de 50% de adesão ficam destacados.</p>`}
+
+function vRel(){const t=today(),ds=rng=='w'?[0,1,2,3,4,5,6].map(i=>addD(mon(t),i)):[...Array(30)].map((_,i)=>addD(t,i-29)),ss=ds.map(stats);
+const pl=sum(ss,'pl'),ok=sum(ss,'ok'),pa=sum(ss,'pa'),no=sum(ss,'no'),pc=pl?Math.round(ok/pl*100):0;
+const best=ds.map((d,i)=>[d,ss[i]]).filter(x=>x[1].pl).sort((a,b)=>b[1].pct-a[1].pct).slice(0,3);
+const hard=M.map(m=>[m,ds.filter(d=>d>=START&&d<=t).reduce((n,d)=>n+((st(d,m.id)||{}).s&&st(d,m.id).s!='ok'?1:0),0)]).sort((a,b)=>b[1]-a[1]);
+const obs=Object.keys(S.log).sort().reverse().flatMap(d=>M.filter(m=>(st(d,m.id)||{}).r).map(m=>[d,m,st(d,m.id)])).slice(0,12);
+return `<h1>Relatório</h1><div class="tg"><button class="${rng=='w'?'on':''}" data-a="rng" data-v="w">Semana</button><button class="${rng=='m'?'on':''}" data-a="rng" data-v="m">Últimos 30 dias</button></div>
+<div class="card"><div class="big"><div><b>${pl}</b><small>planejadas</small></div><div><b>${ok}</b><small>seguidas</small></div><div><b>${pc}%</b><small>adesão</small></div></div><div class="br" style="margin-top:14px"><i style="width:${pc}%"></i></div><small>${pa} parciais e ${no} não realizadas. Contam como planejadas as refeições cujo horário já passou.</small></div>
+<h2>Evolução da adesão</h2><div class="card">${bars(ds.map((d,i)=>[rng=='w'?WD[i]:(i%5==0?+d.slice(8):''),ss[i].pct]))}</div>
+<h2>Dias com melhor consistência</h2><div class="card">${best.length?best.map(([d,s])=>`<div class="row"><span>${fd(d,{weekday:'long',day:'numeric',month:'short'})}</span><b>${s.pct}%</b></div>`).join(''):'<p class="mut">Registre refeições para ver seus melhores dias.</p>'}</div>
+<h2>Refeições com mais dificuldade</h2><div class="card">${hard.map(([m,n])=>`<div class="row"><span>${m.n}</span><small>${n} vez(es)</small></div><div class="br"><i style="width:${Math.min(100,n*100/Math.max(1,hard[0][1]))}%"></i></div>`).join('')}</div>
+<h2>Observações</h2><div class="card">${obs.length?obs.map(([d,m,l])=>`<p><small>${fd(d,{day:'2-digit',month:'2-digit'})} ${m.n}, ${SL[l.s].toLowerCase()}</small><br>${esc(l.r)}</p>`).join(''):'<p class="mut">Os motivos que você informar aparecem aqui.</p>'}</div>`}
+
+function vLem(){return `<h1>Lembretes</h1><p class="mut">Ative e ajuste o horário de cada refeição. Os avisos aparecem enquanto o app estiver aberto.</p>
+<div class="card">${M.map(m=>{const r=S.rem[m.id]||{on:true,t:m.t};return `<div class="row" style="padding:8px 0"><label class="row" style="gap:10px"><input type="checkbox" data-a="ron" data-m="${m.id}" ${r.on?'checked':''}><span>${m.i} ${m.n}</span></label><input type="time" data-a="rt" data-m="${m.id}" value="${r.t}" aria-label="Horário de ${m.n}"></div>`}).join('')}</div>
+<div class="tg"><button data-a="perm">Permitir notificações do aparelho</button></div>`}
+
+const V={hoje:vHoje,sem:vSem,rel:vRel,lem:vLem};
+function render(){$('#app').innerHTML=V[tab]();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab))}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,m=b.dataset.m,d=today();
+if(a=='tab'){tab=b.dataset.t;scrollTo(0,0)}
+else if(a=='set'){const L=S.log[d]=S.log[d]||{},o=L[m];if(o&&o.s==b.dataset.s)delete L[m];else L[m]={s:b.dataset.s,r:b.dataset.s=='ok'?'':(o&&o.r)||'',ts:Date.now()};save()}
+else if(a=='rs'){const o=st(d,m);if(o){o.r=o.r==b.dataset.r?'':b.dataset.r;save()}}
+else if(a=='sub')open[m]=!open[m];
+else if(a=='wk')wk+=+b.dataset.n;
+else if(a=='day')sel=b.dataset.d;
+else if(a=='rng')rng=b.dataset.v;
+else if(a=='perm'){try{Notification.requestPermission().then(r=>toast(r=='granted'?'Notificações permitidas.':'Notificações não permitidas. Os avisos aparecem dentro do app.'))}catch(x){toast('Este aparelho não permite notificações aqui. Os avisos aparecem dentro do app.')}return}
+render()});
+document.addEventListener('change',e=>{const i=e.target,a=i.dataset.a,m=i.dataset.m;if(!a)return;
+if(a=='rin'){const o=st(today(),m);if(o){o.r=i.value.trim();save()}}
+if(a=='ron'||a=='rt'){const r=S.rem[m]=S.rem[m]||{on:true,t:M.find(x=>x.id==m).t};if(a=='ron')r.on=i.checked;else r.t=i.value||r.t;save()}});
+setInterval(()=>{const n=new Date(),t=p2(n.getHours())+':'+p2(n.getMinutes());M.forEach(m=>{const r=S.rem[m.id]||{on:true,t:m.t};if(r.on&&r.t==t&&r.f!=today()){r.f=today();S.rem[m.id]=r;save();const x='Está na hora: '+m.n+'! Consulte seu planejamento alimentar.';toast(x);try{new Notification('Meu Dia Saudável',{body:x})}catch(e){}}})},20000);
+render();
+</script></body></html>
